@@ -3,10 +3,19 @@
 
     <style name="Theme.SplashScreen" parent="android:Theme.Material.Light.NoActionBar" />
 
-
+    <!--    Transparent Launch Theme to Remove default splash Screen -->
     <style name="Theme.Transparent" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowDisablePreview">true</item>
+
+    </style>
+    <!--    Splash API-->
+    <style name="Theme.MySplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">?android:colorBackground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">
+            @drawable/img
+        </item>
+        <item name="postSplashScreenTheme">@style/Theme.SplashScreen</item>
 
     </style>
 </resources>
