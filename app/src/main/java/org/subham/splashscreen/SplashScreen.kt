@@ -26,19 +26,30 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.subham.splashscreen.ui.theme.SplashScreenTheme
 import java.util.logging.Logger
 
 class SplashScreen : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Handler(Looper.getMainLooper()).postDelayed(
-            {
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
-            },
-            1000
-        )
+        //Old method
+//        Handler(Looper.getMainLooper()).postDelayed(
+//            {
+//                startActivity(Intent(this, MainActivity::class.java))
+//                finish()
+//            },
+//            1000
+//        )
+
+
+        lifecycleScope.launch {
+            delay(1000)
+            startActivity(Intent(this@SplashScreen, MainActivity::class.java))
+            finish()
+        }
         enableEdgeToEdge()
         setContent {
             SplashScreenTheme {
